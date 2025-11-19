@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Me</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+  <style>
+    body { font-family: Poppins, sans-serif; transition: .4s; }
+    .fade-in { opacity:0; transform:translateY(20px); transition:.7s; }
+    .fade-in.show { opacity:1; transform:translateY(0); }
+    body.dark { background:#1e1e1e; color:#eaeaea; }
+    .navbar.dark { background:black !important; }
+  </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">MyCV</a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+
+        <li class="nav-item ms-3">
+          <button class="btn btn-warning btn-sm" id="toggleDark">
+            <i class="bi bi-moon-stars-fill"></i>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container my-5">
+  <h1 class="fade-in fw-bold">Tentang Saya</h1>
+
+  <p class="fade-in mt-3">
+    Saya adalah mahasiswa yang bersemangat dalam belajar teknologi web.
+  </p>
+
+  <h3 class="fade-in fw-bold mt-4">Tujuan Karir</h3>
+  <p class="fade-in">
+    Saya ingin menjadi Web Developer profesional yang menguasai HTML, CSS, JavaScript, dan Bootstrap.
+  </p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Fade In
+const f = document.querySelectorAll(".fade-in");
+function fadeCheck(){ f.forEach(e => { if(e.getBoundingClientRect().top < window.innerHeight-80) e.classList.add("show"); });}
+window.addEventListener('scroll', fadeCheck); fadeCheck();
+
+// Dark Mode
+document.getElementById("toggleDark").addEventListener("click", ()=>{
+  document.body.classList.toggle("dark");
+  document.querySelector(".navbar").classList.toggle("dark");
+});
+</script>
+
+</body>
+</html>
